@@ -4,23 +4,30 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: quarterly
+    open-pull-requests-limit: 1
     commit-message:
       prefix: "ci"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
-      github-actions-minor-patch:
-        update-types:
-          - minor
-          - patch
-  # CI installs requirements-dev.txt every run; keep it current too.
+      github-actions:
+        patterns: ["*"]
+  # Version updates only for production deps. Dev tooling in requirements-dev.txt
+  # stays a manual bump; security updates are not filtered by allow/ignore.
   - package-ecosystem: pip
     directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: quarterly
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-type: production
     commit-message:
       prefix: "deps"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       pip-minor-patch:
         update-types:
