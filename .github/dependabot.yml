@@ -4,13 +4,25 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 5
     commit-message:
       prefix: "ci"
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - minor
+          - patch
   # CI installs requirements-dev.txt every run; keep it current too.
   - package-ecosystem: pip
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
+    groups:
+      pip-minor-patch:
+        update-types:
+          - minor
+          - patch
